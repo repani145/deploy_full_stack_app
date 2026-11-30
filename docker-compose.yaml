@@ -1,0 +1,47 @@
+services:
+  frontend:
+    build:
+      context: ./frontend/my-react-app
+      args:
+        VITE_BASE_URL: "" # or /api depending on your frontend API paths
+    container_name: my_frontend_container
+    ports:
+      - "80:80" # or "3000:80" if you want to access via :3000
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+    container_name: my_backend_container
+    ports:
+      - "8000:8000"
+    environment:
+      DB_NAME: taskdb
+      DB_USER: admin
+      DB_PASSWORD: Admin@123
+      DB_HOST: database
+      DB_PORT: "5432"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:15.3
+    container_name: my_postgres_container
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: Admin@123
+      POSTGRES_DB: taskdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d taskdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
