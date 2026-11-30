@@ -1,0 +1,25 @@
+// navbar
+const Navbar = () => {
+  return (
+    <nav className="navbar">
+        <div className="navbar-container">
+            <a href="/" className="navbar-logo">
+                MyApp
+            </a>
+            <ul className="navbar-menu">
+                <li className="navbar-item">
+                    <a href="/tasks" className="navbar-link">Tasks</a>
+                </li>
+                <li className="navbar-item">
+                    <a href="/about" className="navbar-link">About</a>
+                </li>
+                <li className="navbar-item">
+                    <a href="/contact" className="navbar-link">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+  );
+} 
+
+export default Navbar;
