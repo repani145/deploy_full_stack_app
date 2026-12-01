@@ -14,7 +14,7 @@ jobs:
             
             - name: Build and test with docker-compose
               run: |
-                docker-compose -f docker-compose.yaml up --build --abort-on-container-exit --exit-code-from backend
+                docker compose -f docker-compose.yaml up --build --abort-on-container-exit --exit-code-from backend
             - name: check running containers
               run: |
                 docker images
@@ -31,5 +31,5 @@ jobs:
                 curl -X GET http://localhost:80/
             - name: Stop and remove containers
               run: |
-                docker-compose -f docker-compose.yaml down
+                docker compose -f docker-compose.yaml down
 
