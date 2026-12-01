@@ -64,3 +64,6 @@ jobs:
         uses: ./.github/workflows/cd.yaml
         needs:
           - application-build-push-to-docker-hub
+        secrets:
+            DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+            DOCKER_HUB_ACCESS_TOKEN: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
