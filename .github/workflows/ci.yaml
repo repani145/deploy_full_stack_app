@@ -46,7 +46,7 @@ jobs:
                   file: ./backend/Dockerfile
                   push: true
                   tags: |
-                   ${{ env.DOCKER_USERNAME }}/backend-app:1.0.0
+                   ${{ env.DOCKER_USERNAME }}/backend-app:{{$GITHUB_RUN_NUMBER}}
                    ${{ env.DOCKER_USERNAME }}/backend-app:latest 
     
             - name: build and push frontend image
@@ -59,7 +59,7 @@ jobs:
                       VITE_BASE_URL= '/api'
                   tags: |
                       ${{ env.DOCKER_USERNAME }}/frontend-app:latest
-                      ${{ env.DOCKER_USERNAME }}/frontend-app:1.0.0
+                      ${{ env.DOCKER_USERNAME }}/frontend-app:${{ github.run_number }}
     run-cd-workflow:
         uses: ./.github/workflows/cd.yaml
         needs:
