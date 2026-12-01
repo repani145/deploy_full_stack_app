@@ -1,9 +1,6 @@
 services:
   frontend:
-    build:
-      context: ./frontend/my-react-app
-      args:
-        VITE_BASE_URL: "" # or /api depending on your frontend API paths
+    image: repani145/frontend-app:latest
     container_name: my_frontend_container
     ports:
       - "80:80" # or "3000:80" if you want to access via :3000
@@ -11,9 +8,7 @@ services:
       - backend
 
   backend:
-    build:
-      context: ./backend
-    container_name: my_backend_container
+    image: repani145/backend:latest
     ports:
       - "8000:8000"
     environment:

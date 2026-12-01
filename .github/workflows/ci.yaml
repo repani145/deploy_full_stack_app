@@ -60,4 +60,7 @@ jobs:
                   tags: |
                       ${{ env.DOCKER_USERNAME }}/frontend-app:latest
                       ${{ env.DOCKER_USERNAME }}/frontend-app:1.0.0
-            
+    run-cd-workflow:
+        uses: ./.github/workflows/cd.yaml
+        needs:
+          - application-build-push-to-docker-hub
