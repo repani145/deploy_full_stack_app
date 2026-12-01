@@ -24,7 +24,8 @@ jobs:
             
             - name: Build and test with docker-compose
               run: |
-                docker compose -f docker-compose.yaml up --build --abort-on-container-exit --exit-code-from backend
+                docker compose -f docker-compose.yaml up -d --build --wait
+                
             - name: check running containers
               run: |
                 docker images
