@@ -4,6 +4,8 @@ name: AWS ECR and EKS Access Test
 on:
   workflow_dispatch:
 
+  push:
+
 permissions:
   id-token: write
   contents: read
@@ -22,7 +24,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           audience: sts.amazonaws.com
-          role-to-assume: arn:aws:iam::294427323473:role/MyGithubActionsRole
+          role-to-assume: arn:aws:iam::294427323473:role/GitHubActionsEKSRole
           aws-region: ${{ env.AWS_REGION }}
 
       # Step 2: Verify IAM role authentication
