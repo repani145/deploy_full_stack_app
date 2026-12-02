@@ -1,0 +1,43 @@
+
+name: AWS ECR and EKS Access Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ap-south-2
+  EKS_CLUSTER_NAME: my-cluster
+
+jobs:
+  aws-access-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Authenticate with AWS using GitHub OIDC
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::294427323473:role/github-actions-eks-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      # Step 2: Verify IAM role authentication
+      - name: Verify AWS Identity
+        run: |
+          aws sts get-caller-identity
+
+      # Step 3: Verify ECR access
+      - name: Verify ECR Access
+        run: |
+          aws ecr describe-repositories \
+            --region $AWS_REGION
+
+      # Step 4: Verify EKS cluster access
+      - name: Verify EKS Access
+        run: |
+          aws eks describe-cluster \
+            --name $EKS_CLUSTER_NAME \
+            --region $AWS_REGION
