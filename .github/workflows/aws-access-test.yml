@@ -1,10 +1,10 @@
-
 name: AWS ECR and EKS Access Test
 
 on:
   workflow_dispatch:
-
   push:
+    branches:
+      - main
 
 permissions:
   id-token: write
