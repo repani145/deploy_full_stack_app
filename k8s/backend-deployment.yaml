@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  labels:
+    app: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: 294427323473.dkr.ecr.ap-south-2.amazonaws.com/backend-app:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DB_NAME
+              value: taskdb
+            - name: DB_USER
+              value: admin
+            - name: DB_PASSWORD
+              value: Admin@123
+            - name: DB_HOST
+              value: database
+            - name: DB_PORT
+              value: "5432"
