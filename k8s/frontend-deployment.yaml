@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: 294427323473.dkr.ecr.ap-south-2.amazonaws.com/frontend-app:latest
-          imagePullPolicy: Always
+          image: frontend-app:v1
+          imagePullPolicy: Never
           ports:
             - containerPort: 3000
